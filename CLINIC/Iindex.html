@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhanga care Clinic | Patient Check-in System</title>
+  <style>
+    /* Simple, clean styling - easy to understand for students */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e0f2f1;
+      padding: 20px;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Header */
+    .header {
+      background: #00695c;
+      color: white;
+      padding: 20px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Layout: sidebar + content */
+    .layout {
+      display: flex;
+      min-height: 550px;
+    }
+
+    /* Sidebar menu */
+    .sidebar {
+      width: 240px;
+      background: #f5f5f5;
+      border-right: 1px solid #ddd;
+      padding: 20px 0;
+    }
+
+    .menu-item {
+      padding: 12px 25px;
+      margin: 5px 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #333;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-item:hover {
+      background: #e0e0e0;
+    }
+
+    .menu-item.active {
+      background: #00695c;
+      color: white;
+    }
+
+    /* Main content area */
+    .content {
+      flex: 1;
+      padding: 25px 30px;
+      background: #fafafa;
+    }
+
+    /* Page title */
+    .page-title {
+      font-size: 24px;
+      color: #00695c;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #00695c;
+      display: inline-block;
+    }
+
+    /* Cards and forms */
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #00695c;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 5px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: normal;
+    }
+
+    .btn {
+      background: #00695c;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #004d40;
+    }
+
+    /* Table styles */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #e0f2f1;
+      color: #00695c;
+    }
+
+    .status-waiting {
+      background: #fff3e0;
+      color: #e65100;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .status-checkedin {
+      background: #c8e6c9;
+      color: #2e7d32;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    /* Patient cards for list view */
+    .patient-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .patient-card {
+      background: white;
+      border-radius: 16px;
+      padding: 15px;
+      border-left: 4px solid #00695c;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .patient-card h4 {
+      color: #00695c;
+      margin-bottom: 8px;
+    }
+
+    .appointment-item {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      border-left: 3px solid #00695c;
+    }
+
+    footer {
+      background: #e0f2f1;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    @media (max-width: 700px) {
+      .layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 10px;
+      }
+      .menu-item {
+        padding: 8px 16px;
+        margin: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🏥 MUHANGACARE CLINIC</h1>
+    <p>Digital Patient Check-in System | Kigali, Rwanda</p>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+      <div class="menu-item active" data-page="dashboard">📊 Dashboard</div>
+      <div class="menu-item" data-page="checkin">📝 Check In</div>
+      <div class="menu-item" data-page="patients">👥 Patient List</div>
+      <div class="menu-item" data-page="appointments">📅 Appointments</div>
+      <div class="menu-item" data-page="queue">⏳ Queue</div>
+      <div class="menu-item" data-page="reports">📈 Reports</div>
+      <div class="menu-item" data-page="settings">⚙️ Settings</div>
+      <div class="menu-item" data-page="logout">🚪 Log Out</div>
+    </div>
+
+    <!-- Dynamic Content Area -->
+    <div class="content" id="mainContent">
+      <!-- Content will be loaded here by JavaScript -->
+      <div style="text-align: center; padding: 50px;">Loading...</div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 MUHANGACARE CLINIC. All rights reserved. | Designed by ESAI NACIZWANAMUNGU | Level 3 Software Development Project
+  </footer>
+</div>
+
+<script>
+  // ==================== DATA (Simple array for patients) ====================
+  // This is our database for the clinic - students can easily modify this
+  let patients = [
+    { id: 1, name: "Jean Claude", age: 45, gender: "Male", phone: "0788123456", reason: "General consultation", type: "Returning", status: "Waiting", notes: "", time: "09:15" },
+    { id: 2, name: "Mukamana Beata", age: 32, gender: "Female", phone: "0788234567", reason: "Follow-up", type: "Returning", status: "Waiting", notes: "", time: "09:45" },
+    { id: 3, name: "Uwimana Eric", age: 28, gender: "Male", phone: "0788345678", reason: "Vaccination", type: "New", status: "Waiting", notes: "", time: "10:00" },
+    { id: 4, name: "Niyonsaba Marie", age: 50, gender: "Female", phone: "0788456789", reason: "Lab test", type: "Returning", status: "Checked In", notes: "", time: "08:30" },
+    { id: 5, name: "Habimana John", age: 65, gender: "Male", phone: "0788567890", reason: "Consultation", type: "New", status: "Checked In", notes: "", time: "08:15" }
+  ];
+
+  // Sample appointments data
+  let appointments = [
+    { id: 1, patient: "Mukamana Beata", date: "2026-05-10", time: "10:00", doctor: "Dr. Uwimana" },
+    { id: 2, patient: "Habimana John", date: "2026-05-11", time: "14:30", doctor: "Dr. Niyonsaba" }
+  ];
+
+  // Helper: Get next ID for new patient
+  function getNextId() {
+    if (patients.length === 0) return 1;
+    return Math.max(...patients.map(p => p.id)) + 1;
+  }
+
+  // Helper: Add new patient
+  function addPatient(name, age, gender, phone, reason, type, notes) {
+    let newPatient = {
+      id: getNextId(),
+      name: name,
+      age: parseInt(age),
+      gender: gender,
+      phone: phone,
+      reason: reason,
+      type: type,
+      status: "Waiting",
+      notes: notes,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    patients.push(newPatient);
+  }
+
+  // ==================== PAGE RENDERING FUNCTIONS ====================
+  
+  // 1. DASHBOARD PAGE
+  function renderDashboard() {
+    let waitingCount = patients.filter(p => p.status === "Waiting").length;
+    let checkedCount = patients.filter(p => p.status === "Checked In").length;
+    
+    return `
+      <h2 class="page-title">📋 Dashboard</h2>
+      <div class="card">
+        <h3>Welcome to Muhangacare Clinic</h3>
+        <p>Today's patient statistics</p>
+        <div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+          <div style="background: #e0f2f1; padding: 20px; border-radius: 16px; text-align: center; flex: 1;">
+            <div style="font-size: 32px; font-weight: bold;">${patients.length}</div>
+            <div>Total Patients</div>
+          </div>
+          <div style="background: #fff3e0; padding: 20px; border-radius: 16px; text-align: center; flex: 1;">
+            <div style="font-size: 32px; font-weight: bold;">${waitingCount}</div>
+            <div>Waiting</div>
+          </div>
+          <div style="background: #c8e6c9; padding: 20px; border-radius: 16px; text-align: center; flex: 1;">
+            <div style="font-size: 32px; font-weight: bold;">${checkedCount}</div>
+            <div>Checked In</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📌 Recent Queue</h3>
+        ${renderSimpleQueueTable()}
+        <button class="btn" onclick="navigateToPage('queue')" style="margin-top: 15px;">View Full Queue →</button>
+      </div>
+    `;
+  }
+  
+  // Helper: Simple queue table (first 5 patients)
+  function renderSimpleQueueTable() {
+    let displayPatients = patients.slice(0, 5);
+    let html = `<div class="table-wrapper"><table>
+      <thead><tr><th>#</th><th>Name</th><th>Age</th><th>Status</th></tr></thead>
+      <tbody>`;
+    displayPatients.forEach((p, idx) => {
+      html += `<tr>
+        <td>${idx+1}</td>
+        <td>${p.name}</td>
+        <td>${p.age}</td>
+        <td><span class="${p.status === 'Waiting' ? 'status-waiting' : 'status-checkedin'}">${p.status}</span></td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>`;
+    return html;
+  }
+
+  // 2. CHECK-IN PAGE
+  function renderCheckin() {
+    return `
+      <h2 class="page-title">📝 Patient Check-in</h2>
+      <div class="card">
+        <p>Register a new patient or check-in existing patient</p>
+        <form id="checkinForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="fullName" placeholder="Enter full name" required>
+          </div>
+          <div class="form-group">
+            <label>Age *</label>
+            <input type="number" id="age" placeholder="Enter age" required>
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="Male"> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number">
+          </div>
+          <div class="form-group">
+            <label>Reason for Visit *</label>
+            <select id="reason" required>
+              <option value="">Select reason</option>
+              <option>General consultation</option>
+              <option>Vaccination</option>
+              <option>Follow-up</option>
+              <option>Emergency</option>
+              <option>Lab test</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Patient Type</label>
+            <div class="radio-group">
+              <label><input type="radio" name="patientType" value="New" checked> New Patient</label>
+              <label><input type="radio" name="patientType" value="Returning"> Returning Patient</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes (Optional)</label>
+            <textarea rows="2" id="notes" placeholder="Any additional notes..."></textarea>
+          </div>
+          <button type="submit" class="btn">✅ Submit Check-in</button>
+        </form>
+      </div>
+    `;
+  }
+
+  // 3. PATIENT LIST PAGE
+  function renderPatientList() {
+    let html = `<h2 class="page-title">👥 Patient List</h2><div class="patient-grid">`;
+    if (patients.length === 0) {
+      html += `<p>No patients registered yet.</p>`;
+    } else {
+      patients.forEach(p => {
+        html += `
+          <div class="patient-card">
+            <h4>${p.name}</h4>
+            <p>Age: ${p.age} | ${p.gender}</p>
+            <p>📞 ${p.phone}</p>
+            <p>🩺 ${p.reason}</p>
+            <p>Status: <span class="${p.status === 'Waiting' ? 'status-waiting' : 'status-checkedin'}">${p.status}</span></p>
+            <p>Type: ${p.type}</p>
+          </div>
+        `;
+      });
+    }
+    html += `</div>`;
+    return html;
+  }
+
+  // 4. APPOINTMENTS PAGE
+  function renderAppointments() {
+    let html = `<h2 class="page-title">📅 Appointments</h2><div class="card">`;
+    if (appointments.length === 0) {
+      html += `<p>No scheduled appointments.</p>`;
+    } else {
+      appointments.forEach(app => {
+        html += `
+          <div class="appointment-item">
+            <span><strong>${app.patient}</strong></span>
+            <span>📅 ${app.date} at ${app.time}</span>
+            <span>👨‍⚕️ ${app.doctor}</span>
+          </div>
+        `;
+      });
+    }
+    html += `<button class="btn" id="addAppointmentBtn" style="margin-top: 20px;">+ Add Sample Appointment</button></div>`;
+    return html;
+  }
+
+  // 5. FULL QUEUE PAGE
+  function renderQueue() {
+    let html = `<h2 class="page-title">⏳ Full Patient Queue</h2><div class="card">`;
+    html += `<div class="table-wrapper"><table>
+      <thead><tr><th>#</th><th>Name</th><th>Age</th><th>Reason</th><th>Phone</th><th>Status</th></tr></thead>
+      <tbody>`;
+    patients.forEach((p, idx) => {
+      html += `<tr>
+        <td>${idx+1}</td>
+        <td>${p.name}</td>
+        <td>${p.age}</td>
+        <td>${p.reason}</td>
+        <td>${p.phone}</td>
+        <td><span class="${p.status === 'Waiting' ? 'status-waiting' : 'status-checkedin'}">${p.status}</span></td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>
+      <button class="btn" id="refreshQueueBtn" style="margin-top: 15px;">🔄 Refresh Queue</button>
+    </div>`;
+    return html;
+  }
+
+  // 6. REPORTS PAGE
+  function renderReports() {
+    let waiting = patients.filter(p => p.status === "Waiting").length;
+    let checked = patients.filter(p => p.status === "Checked In").length;
+    let newPatients = patients.filter(p => p.type === "New").length;
+    let returning = patients.length - newPatients;
+    
+    return `
+      <h2 class="page-title">📈 Clinic Reports</h2>
+      <div class="card">
+        <h3>Today's Summary</h3>
+        <ul style="margin-top: 15px; line-height: 2;">
+          <li>👥 Total Check-ins: ${patients.length}</li>
+          <li>⏳ Waiting in Queue: ${waiting}</li>
+          <li>✅ Checked In: ${checked}</li>
+          <li>🆕 New Patients: ${newPatients}</li>
+          <li>🔄 Returning Patients: ${returning}</li>
+        </ul>
+        <button class="btn" id="exportReportBtn">📄 Export Report</button>
+      </div>
+    `;
+  }
+
+  // 7. SETTINGS PAGE
+  function renderSettings() {
+    return `
+      <h2 class="page-title">⚙️ Settings</h2>
+      <div class="card">
+        <h3>System Preferences</h3>
+        <div class="form-group">
+          <label><input type="checkbox" id="notifyCheckbox"> Enable notifications (demo)</label>
+        </div>
+        <button class="btn" id="saveSettingsBtn">Save Settings</button>
+        <p style="margin-top: 20px; font-size: 13px; color: #666;">This is a demo settings page. In a real system, you can configure clinic details, queue order, and more.</p>
+      </div>
+    `;
+  }
+
+  // 8. LOGOUT (just shows message and returns to dashboard)
+  function renderLogout() {
+    alert("You have been logged out. Returning to dashboard.");
+    navigateToPage("dashboard");
+    return "";
+  }
+
+  // ==================== PAGE NAVIGATION ====================
+  function navigateToPage(pageName) {
+    // Update active menu
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (item.getAttribute('data-page') === pageName) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+    
+    // Render the selected page
+    let content = "";
+    switch(pageName) {
+      case "dashboard": content = renderDashboard(); break;
+      case "checkin": content = renderCheckin(); break;
+      case "patients": content = renderPatientList(); break;
+      case "appointments": content = renderAppointments(); break;
+      case "queue": content = renderQueue(); break;
+      case "reports": content = renderReports(); break;
+      case "settings": content = renderSettings(); break;
+      case "logout": content = renderLogout(); break;
+      default: content = renderDashboard();
+    }
+    
+    document.getElementById('mainContent').innerHTML = content;
+    
+    // Attach event handlers for forms and buttons based on current page
+    if (pageName === "checkin") {
+      const form = document.getElementById('checkinForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          let name = document.getElementById('fullName').value.trim();
+          let age = document.getElementById('age').value.trim();
+          let gender = document.querySelector('input[name="gender"]:checked');
+          let phone = document.getElementById('phone').value.trim();
+          let reason = document.getElementById('reason').value;
+          let patientType = document.querySelector('input[name="patientType"]:checked');
+          let notes = document.getElementById('notes').value.trim();
+          
+          if (!name) { alert("Please enter patient name"); return; }
+          if (!age || age <= 0) { alert("Please enter valid age"); return; }
+          if (!gender) { alert("Please select gender"); return; }
+          if (!reason) { alert("Please select reason for visit"); return; }
+          
+          addPatient(name, age, gender.value, phone || "Not provided", reason, patientType.value, notes);
+          alert(`✅ ${name} has been checked in successfully!`);
+          form.reset();
+          document.querySelector('input[name="patientType"][value="New"]').checked = true;
+          document.getElementById('fullName').focus();
+        });
+      }
+    }
+    
+    if (pageName === "appointments") {
+      const addBtn = document.getElementById('addAppointmentBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          let newApp = {
+            id: Date.now(),
+            patient: "Demo Patient",
+            date: "2026-05-15",
+            time: "11:00",
+            doctor: "Dr. Mugisha"
+          };
+          appointments.push(newApp);
+          navigateToPage("appointments");
+          alert("Sample appointment added!");
+        });
+      }
+    }
+    
+    if (pageName === "queue") {
+      const refreshBtn = document.getElementById('refreshQueueBtn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => {
+          navigateToPage("queue");
+          alert("Queue refreshed!");
+        });
+      }
+    }
+    
+    if (pageName === "reports") {
+      const exportBtn = document.getElementById('exportReportBtn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          let report = `MUHANGACARE CLINIC REPORT\nTotal: ${patients.length}\nWaiting: ${patients.filter(p=>p.status==="Waiting").length}\nChecked In: ${patients.filter(p=>p.status==="Checked In").length}`;
+          alert(report);
+        });
+      }
+    }
+    
+    if (pageName === "settings") {
+      const saveBtn = document.getElementById('saveSettingsBtn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          let notify = document.getElementById('notifyCheckbox').checked;
+          localStorage.setItem('notifications', notify);
+          alert(`Settings saved! Notifications: ${notify ? "ON" : "OFF"}`);
+        });
+      }
+    }
+  }
+
+  // ==================== INITIALIZE ====================
+  function init() {
+    // Add click listeners to all menu items
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', function() {
+        let page = this.getAttribute('data-page');
+        navigateToPage(page);
+      });
+    });
+    // Start with dashboard
+    navigateToPage("dashboard");
+  }
+  
+  // Start the application
+  init();
+</script>
+</body>
+</html>

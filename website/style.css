@@ -1,0 +1,192 @@
+/* style.css - Super Simple Design for Level 3 SOD Students */
+
+/* Basic page setup */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Header styling */
+header {
+    background-color: #003366;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+header h5 {
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Navigation buttons */
+nav {
+    background-color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+nav button {
+    background-color: #003366;
+    border: none;
+    padding: 8px 16px;
+    margin: 5px;
+    border-radius: 8px;
+}
+
+nav button a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav button:hover {
+    background-color: #002244;
+}
+
+/* Headings */
+h1, h2, h4 {
+    color: #003366;
+}
+
+h4 {
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Form box */
+form {
+    background-color: white;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+fieldset {
+    border: 2px solid #003366;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+legend {
+    background-color: #003366;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* Inputs and selects */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Buttons */
+button {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #002244;
+}
+
+/* Result box */
+#result {
+    background-color: #e6f0ff;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* History list */
+#historyList {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+#historyList p {
+    background-color: #f0f0f0;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 4px solid #003366;
+}
+
+/* Currency list */
+ul {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    list-style: none;
+}
+
+ul li {
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 4px solid #003366;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* For small phones */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav button {
+        display: inline-block;
+        margin: 3px;
+        padding: 6px 12px;
+    }
+}
